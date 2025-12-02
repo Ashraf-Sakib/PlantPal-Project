@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Golden Ratio: 1.618 */
+    --golden-ratio: 1.618;
+    --golden-ratio-sm: 0.618; /* 1/φ */
+    
+    /* Spacing based on Golden Ratio (base: 16px) */
+    --space-phi-xs: 0.618rem;    /* ~10px */
+    --space-phi-sm: 1rem;        /* 16px (base) */
+    --space-phi-md: 1.618rem;    /* ~26px */
+    --space-phi-lg: 2.618rem;    /* ~42px */
+    --space-phi-xl: 4.236rem;    /* ~68px */
+    --space-phi-2xl: 6.854rem;   /* ~110px */
+    
+    /* Font sizes based on Golden Ratio */
+    --text-phi-xs: 0.618rem;     /* ~10px */
+    --text-phi-sm: 0.875rem;     /* ~14px */
+    --text-phi-base: 1rem;       /* 16px */
+    --text-phi-md: 1.618rem;     /* ~26px */
+    --text-phi-lg: 2.618rem;     /* ~42px */
+    --text-phi-xl: 4.236rem;     /* ~68px */
+  }
+  
+  body {
+    min-height: 100vh;
+    background-color: #f9fafb;
+    line-height: var(--golden-ratio); /* 1.618 for optimal readability */
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background: linear-gradient(135deg, #16a34a 0%, #10b981 100%);
+    color: white;
+    /* Golden ratio padding: height * 1.618 = width */
+    padding: var(--space-phi-xs) var(--space-phi-md);
+    border-radius: var(--space-phi-xs);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #15803d 0%, #059669 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+  }
+  
+  .btn-secondary {
+    background-color: #e5e7eb;
+    color: #1f2937;
+    padding: var(--space-phi-xs) var(--space-phi-md);
+    border-radius: var(--space-phi-xs);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #d1d5db;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: var(--space-phi-sm) var(--space-phi-md);
+    border: 1px solid #d1d5db;
+    border-radius: var(--space-phi-xs);
+    outline: none;
+    transition: all 0.3s ease;
+    line-height: var(--golden-ratio);
+  }
+  
+  .input-field:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  .card {
+    background-color: white;
+    border-radius: var(--space-phi-sm);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    /* Golden ratio padding */
+    padding: var(--space-phi-md);
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+  
+  /* Golden Ratio Typography Scale */
+  .text-phi-xs { font-size: var(--text-phi-xs); }
+  .text-phi-sm { font-size: var(--text-phi-sm); }
+  .text-phi-base { font-size: var(--text-phi-base); }
+  .text-phi-md { font-size: var(--text-phi-md); }
+  .text-phi-lg { font-size: var(--text-phi-lg); }
+  .text-phi-xl { font-size: var(--text-phi-xl); }
+  
+  /* Golden Ratio Spacing */
+  .gap-phi { gap: var(--space-phi-sm); }
+  .gap-phi-md { gap: var(--space-phi-md); }
+  .gap-phi-lg { gap: var(--space-phi-lg); }
+  
+  .p-phi { padding: var(--space-phi-sm); }
+  .p-phi-md { padding: var(--space-phi-md); }
+  .p-phi-lg { padding: var(--space-phi-lg); }
+  
+  .m-phi { margin: var(--space-phi-sm); }
+  .m-phi-md { margin: var(--space-phi-md); }
+  .m-phi-lg { margin: var(--space-phi-lg); }
+}
+
+@layer utilities {
+  @keyframes blob {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(20px, -50px) scale(1.1);
+    }
+    50% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    75% {
+      transform: translate(10px, 50px) scale(1.05);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+    }
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+}
